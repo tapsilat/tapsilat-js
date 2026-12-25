@@ -90,6 +90,26 @@ describe("Elements sessions", () => {
       expect(session.elements_base_url).toBe("https://checkout.tapsilat.dev");
     });
 
+    it("sends card_id only when it is set", async () => {
+      respond(200, created());
+      await sdk.createElementsSession({
+        purpose: ElementsSessionPurpose.PAY,
+        order_reference_id: "order-ref-1",
+        card_id: "card-1",
+      });
+      expect(lastCall().body).toBe(
+        '{"purpose":"pay","order_reference_id":"order-ref-1","card_id":"card-1"}'
+      );
+
+      respond(200, created());
+      await sdk.createElementsSession({
+        purpose: ElementsSessionPurpose.PAY,
+        order_reference_id: "order-ref-1",
+        card_id: undefined,
+      });
+      expect(lastCall().body).toBe('{"purpose":"pay","order_reference_id":"order-ref-1"}');
+    });
+
     it("creates a tokenize session for a user and leaves null fields out", async () => {
       respond(
         200,

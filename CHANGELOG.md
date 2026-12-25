@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- `card_id` on `ElementsSessionCreateRequest`, to open a `pay` session with a saved card of the order's customer. The card sheet asks only for its CVC.
+
 ## [2026.10.26] - 2026-10-26
 
 ### Added

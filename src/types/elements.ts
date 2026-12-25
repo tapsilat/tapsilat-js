@@ -78,11 +78,17 @@ export interface ElementsSessionCreateRequest {
   mode?: number;
   /** Lets the buyer save the card on a `pay` session */
   save_card?: boolean;
+  /**
+   * A saved card of the order's customer, for a `pay` session: the card sheet shows that card and
+   * asks only for its CVC. Cannot be combined with `save_card: true`.
+   */
+  card_id?: string;
 }
 
 /**
  * @category Elements
  * @summary The card an Elements session used
+ * @description For a session created with a `card_id`, `id` is that card and `exp_month` and `exp_year` are 0.
  * @interface ElementsCardSummary
  */
 export interface ElementsCardSummary {
@@ -100,7 +106,10 @@ export interface ElementsCardSummary {
  * @interface ElementsSessionError
  */
 export interface ElementsSessionError {
-  /** Stable error code, such as "card_declined" */
+  /**
+   * Stable error code, such as "card_declined". "card_unavailable" means the saved card was deleted
+   * after the session was created: nothing was charged and the session is `failed`.
+   */
   code?: string;
   message?: string;
   retryable?: boolean;

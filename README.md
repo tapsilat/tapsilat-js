@@ -655,6 +655,8 @@ const session = await tapsilat.createElementsSession({
 });
 ```
 
+To pay with a saved card, set `card_id` on a `pay` session to a saved card of the order's customer. The card sheet then shows that card and asks only for its CVC. `card_id` cannot be combined with `save_card: true`. On success `card.id` is that card, and `card.exp_month` and `card.exp_year` are 0. If the card was deleted after the session was created, the session is `failed` with `last_error.code` `card_unavailable` and nothing was charged.
+
 #### Get the Session Outcome
 Read the outcome on your backend before fulfilling, instead of trusting what the app reports:
 ```typescript
